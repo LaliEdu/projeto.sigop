@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Denúncia - Infraestrutura Urbana</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+</head>
+
+<body>
+  <h2>Formulário de Denúncia - Problemas de Infraestrutura Urbana</h2>
+
+  <div class="alerta-limite">
+    ⚠️ <strong>Aviso:</strong> Este formulário permite no máximo <strong>8 fotos capturadas pela câmera</strong>.
+  </div>
+
+  <form id="checklist-form">
+    <label>Nome Completo*</label>
+    <input type="text" name="Nome" required>
+
+    <label>CPF*</label>
+    <input type="text" name="Documento" required>
+
+    <label>E-mail para contato*</label>
+    <input type="email" name="Email" required>
+
+    <label>Telefone para contato*</label>
+    <input type="tel" name="Telefone" required>
+
+    <label>Endereço ou Localização do Problema*</label>
+    <textarea name="Localizacao" rows="3" required></textarea>
+
+    <label>Tipo de Problema*</label>
+    <select name="TipoProblema" required>
+      <option value="">Selecione...</option>
+      <option value="Buraco na rua">Buraco na rua</option>
+      <option value="Calçada danificada">Calçada danificada</option>
+      <option value="Problema com esgoto">Problema com esgoto</option>
+      <option value="Falta de acessibilidade">Falta de acessibilidade</option>
+      <option value="Sinalização danificada">Sinalização danificada</option>
+      <option value="Outro">Outro</option>
+
+    </select>
+
+    <label>Descrição Detalhada do Problema*</label>
+    <textarea name="DescricaoProblema" rows="5" required></textarea>
+
+    
+    <label>Capturar Foto do Local</label>
+    <div id="camera-container">
+      <video id="camera" autoplay playsinline muted></video>
+      <button type="button" id="capture">📷 Tirar Foto</button>
+    </div>
+    <div id="previews"></div>
+
+    <label>Selecionar fotos da galeria</label>
+    <input type="file" id="midia" name="midia" accept="image/*" multiple>
+
+    <label>Assinatura (opcional)</label>
+    <canvas id="signature-pad"></canvas>
+    <input type="hidden" name="AssinaturaBase64" id="assinatura-base64">
+    <button type="button" id="clear-signature">Limpar Assinatura</button>
+
+    <br><br>
+    <div class="checkbox-lgpd">
+      <label>
+        <input type="checkbox" name="aceite_termos" required>
+        Eu li e aceito os <span id="ver-termos" style="color: #004aad; text-decoration: underline; cursor: pointer;">Termos de Serviço</span>
+      </label>
+
+      <div id="termos-box" style="display: none;">
+        <div class="termos-conteudo">
+         <h1>Política de Privacidade</h1>
+
+  <p>Esta Política de Privacidade descreve como os dados pessoais são tratados pelo sistema de denúncias urbanas da <strong>Uxers Tech</strong>, em conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 - LGPD)</strong>.</p>
+
+  <h2>1. Controlador e Encarregado</h2>
+  <p><strong>Controlador:</strong> Uxers Tech<br>
+     <strong>Encarregada (DPO):</strong> Maria Eduarda Alves<br>
+     <strong>Contato:</strong> <a href="mailto:dpo@uxers.tech">dpo@uxers.tech</a> | (63) 3212-7416
+  </p>
+
+  <h2>2. Dados Coletados</h2>
+  <p>Coletamos os seguintes dados ao registrar uma denúncia:</p>
+  <ul>
+    <li>Nome completo, CPF, e-mail e telefone;</li>
+    <li>Endereço ou localização do problema;</li>
+    <li>Descrição da denúncia e fotos (incluindo metadados de localização);</li>
+    <li>Assinatura digital (opcional);</li>
+    <li>Endereço IP, navegador e data/hora do envio.</li>
+  </ul>
+
+  <h2>3. Finalidades do Tratamento</h2>
+  <ul>
+    <li>Registrar e encaminhar a denúncia ao órgão responsável (art. 7º, II);</li>
+    <li>Permitir contato para acompanhamento do protocolo (art. 7º, IX);</li>
+    <li>Realizar análises estatísticas com dados anonimizados (art. 7º, X).</li>
+  </ul>
+
+  <h2>4. Compartilhamento de Dados</h2>
+  <p>As denúncias são compartilhadas apenas com as secretarias municipais competentes e <strong>não são vendidas nem usadas para marketing</strong>. Em caso de exigência legal, os dados poderão ser fornecidos mediante mandado.</p>
+
+  <h2>5. Direitos do Titular</h2>
+  <p>O usuário pode, a qualquer momento:</p>
+  <ul>
+    <li>Solicitar acesso, correção ou exclusão de seus dados;</li>
+    <li>Solicitar informações sobre uso e compartilhamento;</li>
+    <li>Portar seus dados a outro serviço;</li>
+    <li>Revogar o consentimento.</li>
+  </ul>
+
+  <h2>6. Retenção dos Dados</h2>
+  <p>Os dados serão mantidos por até 5 anos, conforme necessário para fins legais e administrativos, sendo posteriormente excluídos ou anonimizados.</p>
+
+  <h2>7. Segurança da Informação</h2>
+  <ul>
+    <li>Criptografia de dados em trânsito e repouso (HTTPS e AES 256 bits);</li>
+    <li>Controle de acesso por níveis de usuário;</li>
+    <li>Backups automáticos com histórico de versões.</li>
+  </ul>
+
+  <h2>8. Incidentes de Segurança</h2>
+  <p>Em caso de vazamento de dados, o titular será notificado em até 72h, conforme exigido pela ANPD.</p>
+
+  <h2>9. Atualizações da Política</h2>
+  <p>Esta Política poderá ser atualizada a qualquer momento para refletir mudanças legais ou operacionais. Última atualização em <strong>29 de julho de 2025</strong>.</p>
+
+  <p>Para dúvidas, entre em contato: <a href="mailto:techuxers@gmail.com">techuxers@gmail.com</a>.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <button type="submit" id="submit-btn">Enviar</button>
+      <small class="envio-aviso">O envio pode levar até 1 minuto.</small>
+    </div>
+    
+  </form>
+  
+  <script src="../ligação_bd/base.js"></script>
+</body>
+
+</html>
